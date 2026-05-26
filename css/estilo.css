@@ -1,0 +1,227 @@
+@charset "utf-8";
+/*Bagui do fundo*/
+.fundo{
+    background-color: #c5aa83;
+}
+
+/*Cores da topbar*/
+.cor, container-fluid{
+    background-color: #453220;
+}
+.light{
+    color: white;
+}
+.offcanvas-body,.offcanvas-header{
+    background-color: #7b5c3e;
+}
+
+.cards{
+    margin-top: 30px;
+    margin-left: 50px;
+    margin-right: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;          /* espaço entre os cards */
+    justify-content: left; /* opcional: centraliza */
+    padding: 20px;      /* opcional */
+}
+
+.card-img-top{
+    max-width: 80%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    height: 320px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.btn-info{
+    width: 250px;
+    
+}
+.btn-success{
+    width: 250px;
+}
+
+.rodape{
+    margin-top: 55px;
+    border: 2px solid #9c8b6c;
+    padding: 5px;
+    background-color: #9c8b6c;
+}
+.rodape h5{
+    margin: 0;
+
+}
+:root{
+        --app-bg: #c5aa83;        /* original .fundo */
+        --app-topbar: #453220;    /* original .cor / .container-fluid */
+        --app-text: #F3E3DB;
+        --app-offcanvas: #7b5c3e;
+        --app-rodape-bg: #9c8b6c;
+        --app-rodape-border: #9c8b6c;
+        --app-btn-info-bg: #0dcaf0; /* bootstrap's info default */
+        --app-transition: .18s ease;
+    }
+
+      /* tema escuro */
+      [data-theme="dark"] {
+        --app-bg: #453220;
+        --app-topbar: #321F0C;
+        --app-text: #e6e6e6;
+        --app-offcanvas: #321F0C;
+        --app-rodape-bg: #726246;
+        --app-rodape-border: #44403b;
+        --app-btn-info-bg: #0b5a73;
+      }
+
+      /* Aplicação das variáveis às classes já presentes (usa !important para garantir sobreposição quando necessário) */
+      body, .fundo {
+        font-family: 'Alice', serif;
+        background-color: var(--app-bg) !important;
+        color: var(--app-text) !important;
+        transition: background var(--app-transition), color var(--app-transition);
+    }
+.cor, .container-fluid {
+        background-color: var(--app-topbar) !important;
+        color: var(--app-text) !important;
+    }
+
+      .offcanvas-body, .offcanvas-header {
+        background-color: var(--app-offcanvas) !important;
+        color: var(--app-text) !important;
+    }
+
+      .rodape {
+        background-color: var(--app-rodape-bg) !important;
+        border-color: var(--app-rodape-border) !important;
+        color: var(--app-text) !important;
+    }
+
+      .btn-info {
+        background-color: var(--app-btn-info-bg) !important;
+        border-color: var(--app-btn-info-bg) !important;
+        color: #fff !important;
+    }
+
+      /* pequenas melhorias visuais */
+      .card, .card-body {
+        color: var(--app-text) !important;
+    }
+
+      a.nav-link, .navbar-brand {
+        color: var(--app-text) !important;
+    }
+
+      .note {
+        color: rgba(0,0,0,0.6);
+    }
+      [data-theme="dark"] .note {
+        color: rgba(255,255,255,0.75);
+    }
+    p{
+        text-align: center;
+        color: black;
+        font-size: 30px;
+    }
+
+    /* Ícone do menu hamburguer */
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Tema claro → ícone escuro */
+[data-theme="light"] .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23000000' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Tema escuro → ícone branco */
+[data-theme="dark"] .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+
+/* Botão fechar — ícone branco */
+[data-theme="dark"] .btn-close {
+    filter: invert(1);
+}
+
+/* Tema claro → ícone preto (default) */
+[data-theme="light"] .btn-close {
+    filter: invert(0);
+}
+
+
+
+
+
+/*PASSAR PRO CSS DO LUCAS*/
+.stars span {
+  font-size: 40px;
+  cursor: pointer;
+  color: #ccc; /* estrelas apagadas */
+  transition: color 0.2s;
+}
+
+.stars span.active {
+  color: gold; /* estrelas acesas */
+}
+
+.stars {
+  user-select: none;
+}
+
+header {
+  background: var(--bg-card);
+  color: var(--text-color);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* Tema claro */
+[data-theme="light"] {
+  --bg-card: #f2f2f2;
+  --text-color: #000;
+}
+
+/* Tema escuro */
+[data-theme="dark"] {
+  --bg-card: #2b2b2b;
+  --text-color: #fff;
+}
+
+/* Layout do formulário */
+.container-form {
+  max-width: 800px;
+  margin: 60px auto 40px;
+  padding: 20px;
+}
+
+/* Cores que mudam conforme o tema */
+header {
+  background: var(--bg-card);
+  color: var(--text-color);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Tema claro */
+[data-theme="light"] {
+  --bg-card: #f3f3f3;
+  --text-color: #000;
+}
+
+/* Tema escuro */
+[data-theme="dark"] {
+  --bg-card: #333;
+  --text-color: #fff;
+}
+
+textarea{
+    resize: none !important;
+}
+

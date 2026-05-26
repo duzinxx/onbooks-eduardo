@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang = "pt-br">
+<head>
+    <title> OnBooks </title>
+    <meta charset = "UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name = "author" content="Luwas, Cauã, Eduardo e Manuela">
+    <meta name="description" content="Biblioteca Web">
+    <link rel="shortcut icon" href="img/icone.png">
+    <link rel="stylesheet" type = "text/css" href="css/estilo.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script type="text/javascript" src="js/func.js"> </script>
+  </head>
+
+<body class="fundo">
+    <nav class="navbar cor fixed-top">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center w-100">
+    <button class="navbar-toggler me-2" type="button" data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <a class="navbar-brand text-white" href="index.html">OnBooks</a>
+
+   
+    <a class="navbar-brand text-white ms-auto" href="obtidos.html">Livros Obtidos</a>
+</div>
+
+    
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title text-white" id="offcanvasNavbarLabel">OnBooks</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+    <div class="offcanvas-body">
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-start flex-grow-1 pe-3">
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="sobre.html">Sobre</a>
+                </li>
+                    <hr>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="theme" id="themeLight" value="light">
+                        <label class="form-check-label" for="themeLight">Claro</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="theme" id="themeDark" value="dark">
+                        <label class="form-check-label" for="themeDark">Escuro</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="theme" id="themeSystem" value="system">
+                        <label class="form-check-label" for="themeSystem">Tema do sistema</label>
+                    </div>
+
+            </div>
+        </div>
+    </div>
+</nav>
+<div class="rodape">
+        <h5>Livros Obtidos</h5>
+    </div>
+   
+    <div class="obtidos"> 
+      <table class="table table-dark table-hover table-bordered ">
+  <thead>
+    <tr>
+      <th scope="col">Livros</th>
+      <th scope="col">Acesso</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td> <img src="img/js.jpg" alt="js" width="75px"></td>
+      <td>
+        <a class="btn btn-primary" href="livros/js.html" role="button"> Ler Agora </a>
+      </td>
+    </tr>
+    <tr>
+      <td> <img src="img/o principe.jpg" alt="elon musk" width="75px"> </td>
+      <td><a class="btn btn-primary" href="livros/prince.html" role="button"> Ler Agora </a></td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+<style>
+  .obtidos{
+    padding: 10px;
+}
+table{
+    text-align: center;
+    font-family: verdana;
+    
+}
+td{
+  vertical-align: middle;
+}
+img:hover{
+-moz-transform: scale(1.4);
+    -webkit-transform: scale(1.4);
+    transform: scale(1.4);
+    transition: 0.6s;
+    opacity: 1;
+}
+</style>
+      
+
+
+
+
+
+
+
+
+
+
+<!--   
+<div class="cards">
+
+<div class="card" style="width: 18rem;">
+        <img src="img/js.jpg" class="card-img-top" alt="livro do elon musk">
+            <div class="card-body">
+                <h5 class="card-title"></h5>
+                <p class="card-text">Java Script</p>
+                <a href="livros/js.html" class="btn btn-success">Confira</a>
+            </div>
+        </div>
+
+        <div class="card" style="width: 18rem;">
+        <img src="img/o principe.jpg" class="card-img-top" alt="livro do elon musk">
+            <div class="card-body">
+                <h5 class="card-title"></h5>
+                <p class="card-text">O Principe</p>
+                <a href="livros/prince.html" class="btn btn-success">Confira</a>
+            </div>
+        </div>
+
+        -->
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+      (function () {
+        const KEY = 'theme'; // light | dark | system
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function apply(theme) {
+          const actual = (theme === 'system' || !theme) ? (mediaQuery.matches ? 'dark' : 'light') : theme;
+          document.documentElement.setAttribute('data-theme', actual);
+        }
+
+        function save(theme) {
+          try { localStorage.setItem(KEY, theme); } catch (e) {}
+        }
+
+        function readSaved() {
+          try { return localStorage.getItem(KEY) || 'system'; } catch (e) { return 'system'; }
+        }
+
+        // Roda após DOM pronto para garantir que os radios existam
+        function initAfterDom() {
+          const radios = document.querySelectorAll('input[name="theme"]');
+
+          // aplica tema salvo (ou system) na inicialização
+          const saved = readSaved();
+          apply(saved);
+
+          // marca radio correspondente se existir
+          const r = document.querySelector('input[name="theme"][value="' + saved + '"]');
+          if (r) r.checked = true;
+
+          radios.forEach(radio => {
+            radio.addEventListener('change', (ev) => {
+              if (!ev.target.checked) return;
+              const val = ev.target.value;
+              save(val);
+              apply(val);
+            });
+          });
+
+          // atualiza quando outra aba muda a preferência
+          window.addEventListener('storage', (ev) => {
+            if (ev.key === KEY) {
+              const newVal = ev.newValue || 'system';
+              apply(newVal);
+              const sel = document.querySelector('input[name="theme"][value="' + newVal + '"]');
+              if (sel) sel.checked = true;
+            }
+          });
+
+          // atualiza quando preferência do sistema muda (se usuário escolheu 'system')
+          const onMediaChange = () => {
+            if (readSaved() === 'system') apply('system');
+          };
+          if (typeof mediaQuery.addEventListener === 'function') {
+            mediaQuery.addEventListener('change', onMediaChange);
+          } else if (typeof mediaQuery.addListener === 'function') {
+            mediaQuery.addListener(onMediaChange);
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initAfterDom);
+        } else {
+          initAfterDom();
+        }
+      })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="system">
+<head>
+    <meta charset="UTF-8">
+    <title>OnBooks - Harry Potter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Luwas & Cauã">
+    <link rel="shortcut icon" href="../img/icone.png">
+    <link rel="stylesheet" href="css/estilo.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ============================
+      TEMA (CSS corrigido)
+============================ -->
+<style>
+:root {
+  --app-bg: #c5aa83;
+  --app-topbar: #453220;
+  --app-text: #321F0C;
+  --app-offcanvas: #7b5c3e;
+  --app-rodape-bg: #9c8b6c;
+  --app-rodape-border: #9c8b6c;
+  --app-btn-info-bg: #0dcaf0;
+  --app-transition: .18s;
+
+  /* novas variáveis para o bloco de conteúdo */
+  --info-bg: #ffffff;       /* fundo da caixa no tema claro */
+  --info-text: #321F0C;     /* texto da caixa no tema claro */
+  --card-bg: #ffffff;       /* fundo da caixa da imagem */
+}
+
+
+[data-theme="dark"] {
+  --app-bg: #453220;
+  --app-topbar: #321F0C;
+  --app-text: #e6e6e6;
+  --app-offcanvas: #321F0C;
+  --app-rodape-bg: #726246;
+  --app-rodape-border: #44403b;
+  --app-btn-info-bg: #0b5a73;
+
+  /* valores para o tema escuro */
+  --info-bg: #2b2218;       /* fundo escuro da caixa (ajustável) */
+  --info-text: #f3efe9;     /* texto claro dentro da caixa */
+  --card-bg: #1f1913;       /* fundo da caixa da imagem */
+}
+
+
+body.fundo {
+  background: var(--app-bg) !important;
+  color: var(--app-text) !important;
+  transition: var(--app-transition);
+}
+
+.cor, .container-fluid {
+  background: var(--app-topbar) !important;
+  color: var(--app-text) !important;
+}
+
+.offcanvas-body, .offcanvas-header {
+  background: var(--app-offcanvas) !important;
+  color: var(--app-text) !important;
+}
+
+.rodape {
+  background: var(--app-rodape-bg) !important;
+  border-color: var(--app-rodape-border) !important;
+  color: var(--app-text) !important;
+}
+
+.btn-info {
+  background: var(--app-btn-info-bg) !important;
+  border-color: var(--app-btn-info-bg) !important;
+}
+
+/* ============================
+   ESTILOS ISOLADOS DO CÓDIGO 2
+   (não afeta mais o resto do site)
+============================ */
+.book-page {
+  padding: 90px 20px 30px;
+}
+
+.book-page .container {
+  display: flex;
+  gap: 20px;
+}
+
+.book-page .card-img {
+  width: 250px;
+  height: 350px;
+  background: var(--card-bg); /* usa a variável para combinar com tema */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.book-page .card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-page .info {
+  flex: 1;
+  background: var(--info-bg);    /* agora responde ao tema */
+  color: var(--info-text);       /* texto adequado ao fundo */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.book-page .stars span {
+  font-size: 28px;
+  color: #aaa;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.book-page .stars span.active {
+  color: gold;
+}
+
+.book-page .buy-section {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.book-page .price {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.book-page .btn-buy {
+  background: #22c55e;
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.book-page .btn-buy:hover {
+  background: #16a34a;
+}
+</style>
+</head>
+
+<body class="fundo">
+
+<!-- ============================
+        NAVBAR
+============================ -->
+<nav class="navbar cor fixed-top">
+  <div class="container-fluid">
+
+    <button class="navbar-toggler me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <a class="navbar-brand text-white me-auto" href="../index.html">OnBooks</a>
+
+
+    <div class="offcanvas offcanvas-start" id="offcanvasNavbar">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title text-white">OnBooks</h5>
+        <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+                    <a class="nav-link" href="sobre.html">Sobre</a>
+                </li>
+                    <hr>
+
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="theme" value="light">
+            <label class="form-check-label">Claro</label>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="theme" value="dark">
+            <label class="form-check-label">Escuro</label>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="theme" value="system">
+            <label class="form-check-label">Sistema</label>
+          </div>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================
+       CONTEÚDO DO LIVRO
+============================ -->
+<section class="book-page">
+  <div class="container">
+
+    <div class="card-img">
+      <img src="../img/harrypoter.webp">
+    </div>
+
+    <div class="info">
+      <h2>Harry Potter e a Pedra Filosofal</h2>
+
+      <p> Harry Potter é um garoto cujos pais, feiticeiros, foram assassinados por um poderosíssimo bruxo quando ele ainda era um bebê. Ele foi levado, então, para a casa dos tios que nada tinham a ver com o sobrenatural. Pelo contrário. Até os 10 anos, Harry foi uma espécie de gata borralheira: maltratado pelos tios, herdava roupas velhas do primo gorducho, tinha óculos remendados e era tratado como um estorvo. No dia de seu aniversário de 11 anos, entretanto, ele parece deslizar por um buraco sem fundo, como o de Alice no país das maravilhas, que o conduz a um mundo mágico. Descobre sua verdadeira história e seu destino: ser um aprendiz de feiticeiro até o dia em que terá que enfrentar a pior força do mal, o homem que assassinou seus pais. O menino de olhos verde, magricela e desengonçado, tão habituado à rejeição, descobre, também, que é um herói no universo dos magos. Potter fica sabendo que é a única pessoa a ter sobrevivido a um ataque do tal bruxo do mal e essa é a causa da marca em forma de raio que ele carrega na testa. Ele não é um garoto qualquer, ele sequer é um feiticeiro qualquer ele é Harry Potter, símbolo de poder, resistência e um líder natural entre os sobrenaturais. A fábula, recheada de fantasmas, paredes que falam, caldeirões, sapos, unicórnios, dragões e gigantes, não é, entretanto, apenas um passatempo.</p>
+
+      <div class="stars" id="ratingStars">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+      </div>
+
+      <div class="buy-section">
+        <span class="price">R$ 200.00</span>
+        <button class="btn-buy" id="btnComprar">Comprar</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ============================
+      SCRIPT DO TEMA CORRIGIDO
+============================ -->
+<script>
+(function () {
+  const KEY = 'theme';
+  const media = matchMedia("(prefers-color-scheme: dark)");
+
+  function applyTheme(t) {
+    const finalTheme = t === "system" ? (media.matches ? "dark" : "light") : t;
+    document.documentElement.setAttribute("data-theme", finalTheme);
+  }
+
+  function load() {
+    return localStorage.getItem(KEY) || "system";
+  }
+
+  function save(t) {
+    localStorage.setItem(KEY, t);
+  }
+
+  function init() {
+    const saved = load();
+    applyTheme(saved);
+
+    const radios = document.querySelectorAll("input[name='theme']");
+    radios.forEach(r => {
+      if (r.value === saved) r.checked = true;
+
+      r.addEventListener("change", () => {
+        save(r.value);
+        applyTheme(r.value);
+      });
+    });
+
+    media.addEventListener("change", () => {
+      if (load() === "system") applyTheme("system");
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+
+<!-- ============================
+      SCRIPT DAS ESTRELAS E COMPRA
+============================ -->
+<script>
+let currentRating = 0;
+const stars = document.querySelectorAll("#ratingStars span");
+
+stars.forEach(star => {
+  star.addEventListener("mouseenter", () => highlight(star.dataset.value));
+  star.addEventListener("mouseleave", () => highlight(currentRating));
+  star.addEventListener("click", () => {
+    currentRating = Number(star.dataset.value);
+    window.location.href = `../form.html?rating=${currentRating}`;
+  });
+});
+
+function highlight(v) {
+  stars.forEach(star => {
+    star.classList.toggle("active", star.dataset.value <= v);
+  });
+}
+
+document.querySelector("#btnComprar").addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.href = "../pdf/WEB1_PDF.pdf";
+  link.download = "Livro_OnBooks.pdf";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+});
+</script>
+
+</body>
+</html>
